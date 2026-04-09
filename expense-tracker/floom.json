@@ -1,0 +1,102 @@
+{
+  "name": "Expense Tracker",
+  "description": "Log expenses with categories and query them. Uses SQLite for persistent storage.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [],
+  "secrets_needed": [],
+  "actions": {
+    "add_expense": {
+      "label": "Add Expense",
+      "description": "Log a new expense.",
+      "inputs": [
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "enum",
+          "required": false,
+          "default": "other",
+          "options": [
+            "food",
+            "transport",
+            "housing",
+            "entertainment",
+            "other"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "text"
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "text"
+        }
+      ]
+    },
+    "query": {
+      "label": "Query Expenses",
+      "description": "Query expenses, optionally filtered by category.",
+      "inputs": [
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "enum",
+          "required": false,
+          "default": "all",
+          "options": [
+            "all",
+            "food",
+            "transport",
+            "housing",
+            "entertainment",
+            "other"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expenses",
+          "label": "Expenses",
+          "type": "json"
+        },
+        {
+          "name": "total",
+          "label": "Total",
+          "type": "number"
+        },
+        {
+          "name": "count",
+          "label": "Count",
+          "type": "number"
+        }
+      ]
+    }
+  }
+}

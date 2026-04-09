@@ -1,0 +1,64 @@
+{
+  "name": "Weather Lookup",
+  "description": "Fetch current weather for any city using WeatherAPI.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [
+    "requests"
+  ],
+  "secrets_needed": [
+    "WEATHER_API_KEY"
+  ],
+  "actions": {
+    "get_weather": {
+      "label": "Get Weather",
+      "description": "Fetch current weather conditions for a city.",
+      "inputs": [
+        {
+          "name": "city",
+          "label": "City",
+          "type": "text",
+          "required": false,
+          "default": "Berlin"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "city",
+          "label": "City",
+          "type": "text"
+        },
+        {
+          "name": "country",
+          "label": "Country",
+          "type": "text"
+        },
+        {
+          "name": "temp_c",
+          "label": "Temp (C)",
+          "type": "number"
+        },
+        {
+          "name": "temp_f",
+          "label": "Temp (F)",
+          "type": "number"
+        },
+        {
+          "name": "condition",
+          "label": "Condition",
+          "type": "text"
+        },
+        {
+          "name": "humidity",
+          "label": "Humidity",
+          "type": "number"
+        },
+        {
+          "name": "wind_kph",
+          "label": "Wind (kph)",
+          "type": "number"
+        }
+      ]
+    }
+  }
+}

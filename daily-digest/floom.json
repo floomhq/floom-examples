@@ -1,0 +1,48 @@
+{
+  "name": "Daily Digest",
+  "description": "Fetch top news headlines on a cron schedule and store the summary.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [
+    "requests"
+  ],
+  "secrets_needed": [
+    "NEWS_API_KEY"
+  ],
+  "actions": {
+    "digest": {
+      "label": "Fetch Digest",
+      "description": "Fetch top stories from NewsAPI and remember them.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "stories",
+          "label": "Stories",
+          "type": "json"
+        },
+        {
+          "name": "count",
+          "label": "Count",
+          "type": "number"
+        }
+      ]
+    },
+    "last_digest": {
+      "label": "Last Digest",
+      "description": "Retrieve the most recently stored digest.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "stories",
+          "label": "Stories",
+          "type": "json"
+        },
+        {
+          "name": "count",
+          "label": "Count",
+          "type": "number"
+        }
+      ]
+    }
+  }
+}

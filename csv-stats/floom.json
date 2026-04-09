@@ -1,0 +1,55 @@
+{
+  "name": "CSV Stats",
+  "description": "Upload CSV text and get summary statistics plus a cleaned CSV download.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [
+    "pandas"
+  ],
+  "secrets_needed": [],
+  "actions": {
+    "analyze": {
+      "label": "Analyze CSV",
+      "description": "Parse CSV text, optionally drop nulls, return stats plus a cleaned CSV artifact.",
+      "inputs": [
+        {
+          "name": "data",
+          "label": "CSV Data",
+          "type": "textarea",
+          "required": true,
+          "description": "Paste raw CSV content."
+        },
+        {
+          "name": "include_nulls",
+          "label": "Include nulls",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Keep rows that contain null values."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "number"
+        },
+        {
+          "name": "rows_dropped",
+          "label": "Rows Dropped",
+          "type": "number"
+        },
+        {
+          "name": "columns",
+          "label": "Columns",
+          "type": "json"
+        },
+        {
+          "name": "dtypes",
+          "label": "Column Types",
+          "type": "json"
+        }
+      ]
+    }
+  }
+}

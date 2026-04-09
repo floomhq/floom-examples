@@ -1,0 +1,34 @@
+{
+  "name": "AI Summarizer",
+  "description": "Summarize any text into 2-3 sentences using Gemini.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [
+    "requests"
+  ],
+  "secrets_needed": [
+    "GEMINI_API_KEY"
+  ],
+  "actions": {
+    "summarize": {
+      "label": "Summarize",
+      "description": "Summarize text using the Gemini API.",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "description": "The text you want summarized."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "text"
+        }
+      ]
+    }
+  }
+}

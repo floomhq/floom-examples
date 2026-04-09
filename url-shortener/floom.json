@@ -1,0 +1,70 @@
+{
+  "name": "URL Shortener",
+  "description": "Shorten URLs, resolve them, and track click counts.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [],
+  "secrets_needed": [],
+  "actions": {
+    "shorten": {
+      "label": "Shorten URL",
+      "description": "Create a short code for a URL and start tracking it.",
+      "inputs": [
+        {
+          "name": "url",
+          "label": "URL",
+          "type": "url",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "short_code",
+          "label": "Short Code",
+          "type": "text"
+        },
+        {
+          "name": "original_url",
+          "label": "Original URL",
+          "type": "text"
+        }
+      ]
+    },
+    "resolve": {
+      "label": "Resolve Short Code",
+      "description": "Look up the original URL and increment click count.",
+      "inputs": [
+        {
+          "name": "short_code",
+          "label": "Short Code",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "original_url",
+          "label": "Original URL",
+          "type": "text"
+        },
+        {
+          "name": "clicks",
+          "label": "Clicks",
+          "type": "number"
+        }
+      ]
+    },
+    "list_urls": {
+      "label": "List URLs",
+      "description": "List all shortened URLs with click counts.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "urls",
+          "label": "URLs",
+          "type": "json"
+        }
+      ]
+    }
+  }
+}

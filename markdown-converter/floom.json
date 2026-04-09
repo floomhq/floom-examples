@@ -1,0 +1,32 @@
+{
+  "name": "Markdown Converter",
+  "description": "Convert Markdown text to styled HTML with a downloadable file.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [
+    "markdown"
+  ],
+  "secrets_needed": [],
+  "actions": {
+    "convert": {
+      "label": "Convert",
+      "description": "Convert Markdown text to HTML and save as a downloadable file.",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Markdown",
+          "type": "textarea",
+          "required": true,
+          "description": "The Markdown source to convert."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "html",
+          "label": "HTML",
+          "type": "html"
+        }
+      ]
+    }
+  }
+}

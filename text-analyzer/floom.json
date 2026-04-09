@@ -1,0 +1,109 @@
+{
+  "name": "Text Analyzer",
+  "description": "Count words, find top terms, and run simple keyword sentiment analysis.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [],
+  "secrets_needed": [],
+  "actions": {
+    "word_count": {
+      "label": "Word Count",
+      "description": "Count words, sentences, and characters in text.",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "words",
+          "label": "Words",
+          "type": "number"
+        },
+        {
+          "name": "sentences",
+          "label": "Sentences",
+          "type": "number"
+        },
+        {
+          "name": "characters",
+          "label": "Characters",
+          "type": "number"
+        },
+        {
+          "name": "avg_word_length",
+          "label": "Avg Word Length",
+          "type": "number"
+        }
+      ]
+    },
+    "top_words": {
+      "label": "Top Words",
+      "description": "Find the most common words in text.",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "n",
+          "label": "How Many",
+          "type": "number",
+          "required": false,
+          "default": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "top_words",
+          "label": "Top Words",
+          "type": "json"
+        },
+        {
+          "name": "unique_words",
+          "label": "Unique Words",
+          "type": "number"
+        },
+        {
+          "name": "total_words",
+          "label": "Total Words",
+          "type": "number"
+        }
+      ]
+    },
+    "sentiment": {
+      "label": "Sentiment",
+      "description": "Simple keyword-based sentiment analysis.",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sentiment",
+          "label": "Sentiment",
+          "type": "text"
+        },
+        {
+          "name": "positive_count",
+          "label": "Positive Count",
+          "type": "number"
+        },
+        {
+          "name": "negative_count",
+          "label": "Negative Count",
+          "type": "number"
+        }
+      ]
+    }
+  }
+}

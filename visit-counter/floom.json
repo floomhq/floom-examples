@@ -1,0 +1,54 @@
+{
+  "name": "Visit Counter",
+  "description": "Greet visitors and persist visit counts. Includes a leaderboard.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [],
+  "secrets_needed": [],
+  "actions": {
+    "greet": {
+      "label": "Greet",
+      "description": "Greet someone and count their visits.",
+      "inputs": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "text"
+        },
+        {
+          "name": "visits",
+          "label": "Visits",
+          "type": "number"
+        }
+      ]
+    },
+    "leaderboard": {
+      "label": "Leaderboard",
+      "description": "Show the most frequent visitors.",
+      "inputs": [
+        {
+          "name": "top_n",
+          "label": "Top N",
+          "type": "number",
+          "required": false,
+          "default": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "leaderboard",
+          "label": "Leaderboard",
+          "type": "json"
+        }
+      ]
+    }
+  }
+}

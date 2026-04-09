@@ -1,0 +1,38 @@
+{
+  "name": "QR Generator",
+  "description": "Generate a QR code image from any text or URL.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [
+    "qrcode",
+    "Pillow"
+  ],
+  "secrets_needed": [],
+  "actions": {
+    "generate": {
+      "label": "Generate QR",
+      "description": "Generate a QR code PNG from text or a URL.",
+      "inputs": [
+        {
+          "name": "text",
+          "label": "Text or URL",
+          "type": "text",
+          "required": true,
+          "description": "The content to encode in the QR code."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "label": "Encoded Text",
+          "type": "text"
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "text"
+        }
+      ]
+    }
+  }
+}

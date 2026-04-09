@@ -1,0 +1,107 @@
+{
+  "name": "Invoice Generator",
+  "description": "Generate a simple invoice payload with tax and total (demo data only).",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [],
+  "secrets_needed": [],
+  "actions": {
+    "generate_invoice": {
+      "label": "Generate Invoice",
+      "description": "Generate an invoice for a client.",
+      "inputs": [
+        {
+          "name": "client_name",
+          "label": "Client Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": false,
+          "default": "USD"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "invoice_id",
+          "label": "Invoice ID",
+          "type": "text"
+        },
+        {
+          "name": "client_name",
+          "label": "Client Name",
+          "type": "text"
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number"
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text"
+        },
+        {
+          "name": "tax",
+          "label": "Tax",
+          "type": "number"
+        },
+        {
+          "name": "total",
+          "label": "Total",
+          "type": "number"
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "label": "Created At",
+          "type": "text"
+        }
+      ]
+    },
+    "list_invoices": {
+      "label": "List Invoices",
+      "description": "List recent invoices (placeholder).",
+      "inputs": [
+        {
+          "name": "limit",
+          "label": "Limit",
+          "type": "number",
+          "required": false,
+          "default": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "invoices",
+          "label": "Invoices",
+          "type": "json"
+        },
+        {
+          "name": "total",
+          "label": "Total",
+          "type": "number"
+        },
+        {
+          "name": "limit",
+          "label": "Limit",
+          "type": "number"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "name": "Unit Converter",
+  "description": "Convert temperatures and distances between common units.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [],
+  "secrets_needed": [],
+  "actions": {
+    "convert_temperature": {
+      "label": "Convert Temperature",
+      "description": "Convert between Celsius, Fahrenheit, and Kelvin.",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "from_unit",
+          "label": "From Unit",
+          "type": "enum",
+          "required": true,
+          "options": [
+            "C",
+            "F",
+            "K"
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "To Unit",
+          "type": "enum",
+          "required": true,
+          "options": [
+            "C",
+            "F",
+            "K"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "label": "Result",
+          "type": "number"
+        },
+        {
+          "name": "from",
+          "label": "From",
+          "type": "text"
+        },
+        {
+          "name": "to",
+          "label": "To",
+          "type": "text"
+        }
+      ]
+    },
+    "convert_distance": {
+      "label": "Convert Distance",
+      "description": "Convert between meters, kilometers, miles, feet, inches, and yards.",
+      "inputs": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "from_unit",
+          "label": "From Unit",
+          "type": "enum",
+          "required": true,
+          "options": [
+            "m",
+            "km",
+            "mi",
+            "ft",
+            "in",
+            "yd"
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "To Unit",
+          "type": "enum",
+          "required": true,
+          "options": [
+            "m",
+            "km",
+            "mi",
+            "ft",
+            "in",
+            "yd"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "label": "Result",
+          "type": "number"
+        },
+        {
+          "name": "from",
+          "label": "From",
+          "type": "text"
+        },
+        {
+          "name": "to",
+          "label": "To",
+          "type": "text"
+        }
+      ]
+    }
+  }
+}

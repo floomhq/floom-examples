@@ -1,0 +1,75 @@
+{
+  "name": "Webhook Responder",
+  "description": "Receive webhook events, store them, and list or clear the event log.",
+  "manifest_version": "2.0",
+  "runtime": "python",
+  "python_dependencies": [],
+  "secrets_needed": [],
+  "actions": {
+    "receive": {
+      "label": "Receive Event",
+      "description": "Receive a webhook event, store it, and return a confirmation.",
+      "inputs": [
+        {
+          "name": "event_type",
+          "label": "Event Type",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "payload",
+          "label": "Payload",
+          "type": "textarea",
+          "required": true,
+          "description": "JSON payload for the event."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "text"
+        },
+        {
+          "name": "event_type",
+          "label": "Event Type",
+          "type": "text"
+        },
+        {
+          "name": "total_events",
+          "label": "Total Events",
+          "type": "number"
+        }
+      ]
+    },
+    "list_events": {
+      "label": "List Events",
+      "description": "List all stored webhook events.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "events",
+          "label": "Events",
+          "type": "json"
+        },
+        {
+          "name": "count",
+          "label": "Count",
+          "type": "number"
+        }
+      ]
+    },
+    "clear_events": {
+      "label": "Clear Events",
+      "description": "Clear all stored events.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "text"
+        }
+      ]
+    }
+  }
+}
